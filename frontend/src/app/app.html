@@ -1,0 +1,36 @@
+<header class="site-header">
+  <a class="brand" routerLink="/">market<span>place</span></a>
+  <nav>
+    <a routerLink="/">Shop</a>
+    @if (auth.isLoggedIn()) {
+      <a class="cart-link" routerLink="/cart" [attr.aria-label]="'Cart, ' + cartState.count() + ' items'">
+        Cart
+        <span class="cart-count" [class.count-error]="cartState.error()" [title]="cartState.error() || ''">
+          {{ cartState.error() ? '!' : cartState.count() }}
+        </span>
+      </a>
+      <a routerLink="/orders">Orders</a>
+      @if (auth.isSeller()) {
+        <a routerLink="/seller">Seller</a>
+      }
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin">Admin</a>
+      }
+      <span class="account-chip" [attr.aria-label]="auth.displayName() + ', ' + auth.currentUser()?.role">
+        <span class="account-avatar">{{ auth.initials() }}</span>
+        <span class="account-copy">
+          <strong>{{ auth.displayName() }}</strong>
+          <small>{{ auth.currentUser()?.role }}</small>
+        </span>
+      </span>
+      <button class="nav-button" (click)="auth.logout()">Sign out</button>
+    } @else {
+      <a routerLink="/login">Sign in</a>
+    }
+  </nav>
+</header>
+<main class="page-shell">
+  <router-outlet />
+</main>
+<footer>Thoughtful finds, delivered to your door.</footer>
+<app-chat-widget />

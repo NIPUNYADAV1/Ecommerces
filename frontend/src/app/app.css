@@ -1,0 +1,142 @@
+.site-header {
+  align-items: center;
+  background: rgba(251, 250, 247, 0.96);
+  border-bottom: 1px solid #ebe9e2;
+  display: flex;
+  justify-content: space-between;
+  padding: 1.05rem max(1.5rem, calc((100% - 1240px) / 2));
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.brand {
+  color: #292c25;
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  text-decoration: none;
+}
+
+.brand span {
+  color: #697653;
+}
+
+nav {
+  align-items: center;
+  display: flex;
+  gap: 1.35rem;
+}
+
+nav a,
+.nav-button {
+  background: none;
+  border: 0;
+  color: #5f6258;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+}
+
+nav a:hover,
+.nav-button:hover {
+  color: #697653;
+}
+
+.cart-link {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.45rem;
+}
+
+.cart-count {
+  align-items: center;
+  background: #e8ece2;
+  border-radius: 999px;
+  color: #526145;
+  display: inline-flex;
+  font-size: 0.72rem;
+  font-weight: 700;
+  height: 1.35rem;
+  justify-content: center;
+  min-width: 1.35rem;
+  padding: 0 0.35rem;
+}
+
+.count-error {
+  background: #f5e6e3;
+  color: #a53d32;
+}
+
+.account-chip {
+  align-items: center;
+  border-left: 1px solid #e6e5dc;
+  display: inline-flex;
+  gap: 0.55rem;
+  padding-left: 1rem;
+}
+
+.account-avatar {
+  align-items: center;
+  background: #e9ece3;
+  border-radius: 50%;
+  color: #58664a;
+  display: inline-flex;
+  font-size: 0.75rem;
+  font-weight: 700;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+
+.account-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.account-copy strong {
+  color: #33372f;
+  font-size: 0.78rem;
+  font-weight: 650;
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-copy small {
+  color: #818477;
+  font-size: 0.68rem;
+  margin-top: 0.18rem;
+}
+
+.page-shell {
+  margin: 0 auto;
+  max-width: 1240px;
+  min-height: calc(100vh - 144px);
+  padding: 2rem 1.5rem 4rem;
+}
+
+footer {
+  border-top: 1px solid #ebe9e2;
+  color: #828378;
+  font-size: 0.84rem;
+  letter-spacing: 0.04em;
+  padding: 1.4rem;
+  text-align: center;
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.9rem;
+  }
+
+  nav {
+    flex-wrap: wrap;
+    gap: 0.9rem;
+  }
+}

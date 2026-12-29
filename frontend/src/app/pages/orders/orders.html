@@ -1,0 +1,48 @@
+<p class="eyebrow">YOUR ACCOUNT</p>
+<h1>Order history</h1>
+<p class="muted">Track your purchases from checkout to delivery.</p>
+@if (error()) { <p class="error">{{ error() }}</p> }
+@if (loading()) {
+  <p class="muted">Loading orders...</p>
+} @else if (orders().length === 0) {
+  <section class="empty">
+    <h2>No orders just yet</h2>
+    <p class="muted">Your purchases and tracking updates will appear here.</p>
+  </section>
+} @else {
+  <section class="orders">
+    @for (order of orders(); track order.id) {
+      <article class="order-card">
+        <div class="order-top">
+          <div>
+            <span class="muted">Placed {{ order.createdAt | date:'mediumDate' }}</span>
+            <h2>{{ order.trackingNumber }}</h2>
+          </div>
+          <span class="status" [class.status-paid]="order.status === 'Paid' || order.status === 'Processing' || order.status === 'Shipped' || order.status === 'Delivered'">
+            {{ order.status }}
+          </span>
+        </div>
+        <div class="order-products">
+          @for (item of order.items; track item.productName) {
+            <p>
+              <span>{{ item.productName }} × {{ item.quantity }}</span>
+              <small class="item-status">{{ item.status }}</small>
+            </p>
+          }
+        </div>
+        <div class="order-bottom">
+          <span>Tracking number: <strong>{{ order.trackingNumber }}</strong></span>
+          <strong>{{ order.total | currency:'INR':'symbol':'1.2-2' }}</strong>
+        </div>
+        @if (order.status === 'AwaitingPayment') {
+          <div class="order-actions">
+            <button class="button button-green" (click)="pay(order)" [disabled]="busyOrderId !== null">
+              {{ busyOrderId() === order.id ? 'Opening checkout...' : 'Pay now' }}
+            </button>
+            <button class="button button-light" (click)="cancel(order)">Cancel order</button>
+          </div>
+        }
+      </article>
+    }
+  </section>
+}

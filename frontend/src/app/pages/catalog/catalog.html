@@ -1,0 +1,87 @@
+<section class="intro">
+  <div class="intro-copy">
+    <span class="eyebrow"><span class="sparkle">✳</span> THE EVERYDAY EDIT</span>
+    <h1>A little joy,<br><em>every day.</em></h1>
+    <p>Thoughtful pieces for slower mornings, softer spaces, and everyday rituals.</p>
+    <form class="search" (ngSubmit)="loadProducts()">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+      <input name="search" [(ngModel)]="search" placeholder="Find something lovely..." aria-label="Search products">
+      <button class="button button-dark" type="submit">Search</button>
+    </form>
+    <div class="hero-notes">
+      <span><b>✦</b> Considered essentials</span>
+      <span><b>✦</b> Made for everyday</span>
+    </div>
+  </div>
+  <div class="intro-visual">
+    <img
+      src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=90"
+      alt="Warm, thoughtfully styled living space"
+      fetchpriority="high">
+    <div class="image-note">
+      <span class="note-mark">✳</span>
+      <span><strong>A softer kind of shopping</strong><small>Find your new favourite thing.</small></span>
+    </div>
+    <span class="image-index">CURATED FOR YOUR EVERYDAY <b>01 — 06</b></span>
+  </div>
+</section>
+
+@if (notice()) { <p class="notice">{{ notice() }}</p> }
+@if (error()) { <p class="error">{{ error() }}</p> }
+<div class="collection-heading">
+  <div>
+    <p class="eyebrow">A FEW GOOD THINGS</p>
+    <h2>Shop the collection<span>.</span></h2>
+  </div>
+  <span class="result-count">{{ products().length }} thoughtful finds</span>
+</div>
+@if (loading()) {
+  <div class="loading-state"><span class="loader"></span> Finding the good stuff...</div>
+} @else if (products().length === 0 && !error()) {
+  <div class="empty">
+    <span class="empty-mark">✳</span>
+    <h3>Nothing on this shelf just yet.</h3>
+    <p>Try a different search and we’ll look again.</p>
+  </div>
+} @else {
+  <section class="product-grid">
+    @for (product of products(); track product.id) {
+      <article class="product-card">
+        <div class="product-image">
+          @if (imageFor(product); as imageUrl) {
+            <img [src]="imageUrl" [alt]="product.name" loading="lazy">
+          } @else {
+            <span class="image-placeholder">✳</span>
+          }
+          <span class="product-number">NO. {{ product.id }}</span>
+        </div>
+        <div class="product-info">
+          <div class="product-heading">
+            <h3>{{ product.name }}</h3>
+            <strong>{{ product.price | currency:'INR':'symbol':'1.2-2' }}</strong>
+          </div>
+          <p class="product-description">{{ product.description }}</p>
+          @if (!auth.isLoggedIn() && product.stock > 0) {
+            <a class="button button-green sign-in-link" routerLink="/login">
+              <span>Sign in to add</span><span aria-hidden="true">↗</span>
+            </a>
+          } @else {
+            <button class="button button-green" [disabled]="product.stock < 1" (click)="add(product)">
+              <span>{{ product.stock < 1 ? 'Sold out' : 'Add to bag' }}</span>
+              @if (product.stock > 0) { <span aria-hidden="true">↗</span> }
+            </button>
+          }
+          @if (product.stock > 0 && product.stock < 5) {
+            <small class="stock-note">Almost gone · {{ product.stock }} left</small>
+          } @else {
+            <small class="stock-note">A little everyday luxury</small>
+          }
+        </div>
+      </article>
+    }
+  </section>
+}
+<section class="closing-note">
+  <span>✳</span>
+  <p>Good design isn’t just how it looks.<br><em>It’s how it makes the everyday feel.</em></p>
+</section>

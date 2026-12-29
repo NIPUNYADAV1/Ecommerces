@@ -1,0 +1,52 @@
+<div class="page-heading">
+  <div>
+    <p class="eyebrow">YOUR BAG</p>
+    <h1>Shopping cart</h1>
+  </div>
+  <a routerLink="/">Continue shopping</a>
+</div>
+@if (error()) { <p class="error">{{ error() }}</p> }
+@if (pendingOrder(); as order) {
+  <p class="muted">
+    Order {{ order.trackingNumber }} is awaiting payment.
+    <a routerLink="/orders">Retry payment or cancel from your orders.</a>
+  </p>
+}
+@if (cart().items.length === 0) {
+  <section class="empty-cart">
+    <span>✦</span>
+    <h2>Your cart is waiting for something good.</h2>
+    <p class="muted">Add a few favourites and they’ll show up here.</p>
+    <a class="button button-green" routerLink="/">Browse products</a>
+  </section>
+} @else {
+  <section class="cart-layout">
+    <div class="cart-items">
+      @for (item of cart().items; track item.productId) {
+        <article class="cart-item">
+          <div class="item-image">
+            @if (item.imageUrl) { <img [src]="item.imageUrl" [alt]="item.name"> } @else { <span>✦</span> }
+          </div>
+          <div class="item-description">
+            <h2>{{ item.name }}</h2>
+            <p>{{ item.unitPrice | currency:'INR':'symbol':'1.2-2' }} each</p>
+            <button class="text-button" (click)="remove(item.productId)">Remove</button>
+          </div>
+          <input aria-label="Quantity" type="number" min="1" max="100" [value]="item.quantity" (change)="update(item, $event)">
+          <strong>{{ item.subtotal | currency:'INR':'symbol':'1.2-2' }}</strong>
+        </article>
+      }
+    </div>
+    <aside class="summary">
+      <h2>Order summary</h2>
+      <div class="summary-row"><span>Subtotal</span><strong>{{ cart().total | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+      <div class="summary-row"><span>Delivery</span><span>Calculated at checkout</span></div>
+      <hr>
+      <div class="summary-row total"><span>Total</span><strong>{{ cart().total | currency:'INR':'symbol':'1.2-2' }}</strong></div>
+      <button class="button button-green" (click)="checkout()" [disabled]="busy()">
+        {{ busy() ? 'Starting secure checkout...' : 'Place order & pay' }}
+      </button>
+      <p class="muted">Secure test-mode payment powered by Razorpay.</p>
+    </aside>
+  </section>
+}

@@ -1,0 +1,174 @@
+.page-heading {
+  align-items: flex-end;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+}
+
+.page-heading a {
+  color: #557a52;
+  text-decoration: none;
+}
+
+.eyebrow {
+  color: #557a52;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+
+.empty-cart {
+  background: #fff;
+  border: 1px solid #eeece7;
+  border-radius: 12px;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.empty-cart > span {
+  color: #9ca991;
+  font-size: 2.5rem;
+}
+
+.empty-cart h2 {
+  font-size: 1.25rem;
+}
+
+.empty-cart .button {
+  display: inline-block;
+  margin-top: 1rem;
+  text-decoration: none;
+}
+
+.muted {
+  color: #73796f;
+  font-size: 0.9rem;
+}
+
+.cart-layout {
+  align-items: start;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.cart-items,
+.summary {
+  background: #fff;
+  border: 1px solid #eeece7;
+  border-radius: 12px;
+}
+
+.cart-item {
+  align-items: center;
+  border-bottom: 1px solid #eeece7;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 76px minmax(0, 1fr) 70px auto;
+  padding: 1rem;
+}
+
+.cart-item:last-child {
+  border-bottom: 0;
+}
+
+.item-image {
+  align-items: center;
+  aspect-ratio: 1;
+  background: #f0eee8;
+  color: #b6b7a9;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.item-image img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.item-description h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.item-description p {
+  color: #73796f;
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+}
+
+.cart-item input {
+  border: 1px solid #dcded8;
+  border-radius: 6px;
+  padding: 0.45rem;
+  width: 68px;
+}
+
+.text-button {
+  background: none;
+  border: 0;
+  color: #a53d32;
+  cursor: pointer;
+  padding: 0;
+}
+
+.summary {
+  padding: 1.2rem;
+}
+
+.summary h2 {
+  font-size: 1.1rem;
+  margin-top: 0;
+}
+
+.summary-row {
+  align-items: center;
+  display: flex;
+  font-size: 0.9rem;
+  justify-content: space-between;
+  margin: 0.8rem 0;
+}
+
+.summary hr {
+  border: 0;
+  border-top: 1px solid #eeece7;
+}
+
+.total {
+  font-size: 1rem;
+}
+
+.summary > .button {
+  margin-top: 0.7rem;
+  width: 100%;
+}
+
+.error {
+  color: #a53d32;
+}
+
+@media (max-width: 760px) {
+  .cart-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .cart-item {
+    gap: 0.6rem;
+    grid-template-columns: 58px minmax(0, 1fr) 55px;
+  }
+
+  .cart-item > strong {
+    grid-column: 2;
+  }
+}

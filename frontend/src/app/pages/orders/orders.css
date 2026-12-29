@@ -1,0 +1,122 @@
+.eyebrow {
+  color: #557a52;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.3rem;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+
+.muted {
+  color: #73796f;
+}
+
+.empty,
+.order-card {
+  background: #fff;
+  border: 1px solid #eeece7;
+  border-radius: 12px;
+}
+
+.empty {
+  margin-top: 2rem;
+  padding: 2rem;
+  text-align: center;
+}
+
+.empty h2 {
+  font-size: 1.2rem;
+}
+
+.orders {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.order-card {
+  padding: 1.2rem;
+}
+
+.order-top,
+.order-bottom {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.order-top .muted {
+  font-size: 0.88rem;
+}
+
+.order-top h2 {
+  font-size: 1rem;
+  margin: 0.25rem 0 0;
+}
+
+.status {
+  background: #f7eddf;
+  border-radius: 99px;
+  color: #90642d;
+  font-size: 0.82rem;
+  padding: 0.35rem 0.7rem;
+}
+
+.status-paid {
+  background: #e8eee4;
+  color: #426541;
+}
+
+.order-products {
+  border-bottom: 1px solid #eeece7;
+  border-top: 1px solid #eeece7;
+  margin: 1rem 0;
+  padding: 0.4rem 0;
+}
+
+.order-products p {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0.4rem 0;
+}
+
+.item-status {
+  color: #65704f;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.order-products span,
+.order-bottom > span {
+  color: #73796f;
+  font-size: 0.9rem;
+}
+
+.order-actions {
+  display: flex;
+  gap: 0.7rem;
+  margin-top: 1rem;
+}
+
+.button-light {
+  background: #eeece7;
+  color: #394039;
+}
+
+.error {
+  color: #a53d32;
+}
+
+@media (max-width: 520px) {
+  .order-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

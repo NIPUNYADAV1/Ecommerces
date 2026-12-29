@@ -1,0 +1,146 @@
+.eyebrow {
+  color: #557a52;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin-bottom: 0.3rem;
+}
+
+h1 {
+  font-size: 2rem;
+  letter-spacing: -0.05em;
+  margin: 0;
+}
+
+.muted {
+  color: #73796f;
+}
+
+.admin-section {
+  background: #fff;
+  border: 1px solid #eeece7;
+  border-radius: 12px;
+  margin-top: 1.5rem;
+  padding: 1.3rem;
+}
+
+.admin-section h2 {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+}
+
+.product-form {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.product-form label {
+  display: grid;
+  font-size: 0.9rem;
+  font-weight: 600;
+  gap: 0.35rem;
+}
+
+.product-form input,
+.product-form textarea,
+select {
+  border: 1px solid #dcded8;
+  border-radius: 6px;
+  font: inherit;
+  padding: 0.6rem;
+  width: 100%;
+}
+
+.product-form label:nth-child(2),
+.product-form label:nth-child(3),
+.form-actions {
+  grid-column: 1 / -1;
+}
+
+.form-actions,
+.section-title,
+.actions {
+  align-items: center;
+  display: flex;
+  gap: 0.8rem;
+}
+
+.section-title {
+  justify-content: space-between;
+}
+
+.section-title h2 {
+  margin: 0;
+}
+
+.section-title span {
+  color: #73796f;
+  font-size: 0.9rem;
+}
+
+.button-light {
+  background: #eeece7;
+  color: #394039;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  text-align: left;
+  width: 100%;
+}
+
+th,
+td {
+  border-bottom: 1px solid #eeece7;
+  padding: 0.8rem 0.6rem;
+  vertical-align: middle;
+}
+
+th {
+  color: #73796f;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+td small {
+  color: #73796f;
+  display: block;
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text-button {
+  background: none;
+  border: 0;
+  color: #557a52;
+  cursor: pointer;
+  font: inherit;
+  padding: 0;
+}
+
+.danger,
+.error {
+  color: #a53d32;
+}
+
+.notice {
+  color: #356a3b;
+}
+
+@media (max-width: 640px) {
+  .product-form {
+    grid-template-columns: 1fr;
+  }
+
+  .product-form label,
+  .form-actions {
+    grid-column: 1;
+  }
+}

@@ -1,0 +1,32 @@
+<section class="auth-card">
+  <p class="eyebrow">WELCOME TO MARKETPLACE</p>
+  <h1>{{ isRegistering() ? 'Create your account' : 'Good to see you again.' }}</h1>
+  <p class="muted">Sign in to save your cart and follow your orders.</p>
+  <form (ngSubmit)="submit()">
+    @if (isRegistering()) {
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" [(ngModel)]="name" maxlength="120" autocomplete="name" required>
+    }
+    <label for="email">Email address</label>
+    <input id="email" name="email" type="email" [(ngModel)]="email" autocomplete="email" required>
+    @if (isRegistering()) {
+      <label for="accountRole">I’m joining as</label>
+      <select id="accountRole" name="accountRole" [(ngModel)]="accountRole">
+        <option value="Customer">Customer</option>
+        <option value="Seller">Seller</option>
+      </select>
+    }
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" [(ngModel)]="password"
+      [attr.autocomplete]="isRegistering() ? 'new-password' : 'current-password'" minlength="8" required>
+    @if (error()) { <p class="error">{{ error() }}</p> }
+    <button class="button button-green" type="submit" [disabled]="busy()">
+      {{ busy() ? 'Please wait...' : isRegistering() ? 'Create account' : 'Sign in' }}
+    </button>
+  </form>
+  <p class="switch">{{ isRegistering() ? 'Already have an account?' : 'New to Marketplace?' }}
+    <button type="button" (click)="isRegistering.set(!isRegistering()); error.set('')">
+      {{ isRegistering() ? 'Sign in' : 'Create one' }}
+    </button>
+  </p>
+</section>
