@@ -1,3 +1,4 @@
+
 using System.Threading.RateLimiting;
 using System.Text;
 using System.Text.Json;
@@ -11,6 +12,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.RateLimiting;
 
 var builder = WebApplication.CreateBuilder(args);
+
 var envFilePath = Path.Combine(builder.Environment.ContentRootPath, ".env");
 
 if (File.Exists(envFilePath))
@@ -18,12 +20,14 @@ if (File.Exists(envFilePath))
     foreach (var line in File.ReadLines(envFilePath))
     {
         var entry = line.Trim();
+
         if (entry.Length == 0 || entry.StartsWith('#'))
         {
             continue;
         }
 
         var separator = entry.IndexOf('=');
+
         if (separator <= 0)
         {
             throw new InvalidOperationException(
@@ -32,10 +36,12 @@ if (File.Exists(envFilePath))
 
         var key = entry[..separator].Trim();
         var value = entry[(separator + 1)..].Trim();
+
         if (value.StartsWith('"'))
         {
             value = JsonSerializer.Deserialize<string>(value)
-                ?? throw new InvalidOperationException($"Invalid quoted value for {key} in {envFilePath}.");
+                ?? throw new InvalidOperationException(
+                    $"Invalid quoted value for {key} in {envFilePath}.");
         }
         else if (value.Length >= 2 && value[0] == '\'' && value[^1] == '\'')
         {
@@ -113,14 +119,17 @@ builder.Services.AddScoped<
 builder.Services.AddScoped<ITokenService, TokenService>();
 
 builder.Services.AddHttpClient<IRazorpayService, RazorpayService>();
+
 builder.Services.AddHttpClient<IOpenRouterChatService, OpenRouterChatService>(client =>
 {
     client.BaseAddress = new Uri("https://openrouter.ai/api/v1/");
     client.Timeout = TimeSpan.FromSeconds(60);
 });
+
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
     options.AddPolicy("chat", context =>
         RateLimitPartition.GetFixedWindowLimiter(
             context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
@@ -201,6 +210,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
+
 app.MapGet("/", () => Results.Ok(new
 {
     status = "ok",
@@ -208,6 +218,7 @@ app.MapGet("/", () => Results.Ok(new
     products = "/api/products",
     openApi = "/openapi/v1.json"
 }));
+
 app.MapGet("/health", () => Results.Ok(new { status = "healthy" }));
 
 // ==========================================
@@ -339,7 +350,9 @@ await using (var scope = app.Services.CreateAsyncScope())
     var sampleProducts = await db.Products
         .Where(product => product.ImageUrl == "")
         .ToListAsync();
+
     var updatedImages = false;
+
     foreach (var product in sampleProducts)
     {
         if (sampleImages.TryGetValue(product.Name, out var imageUrl))
